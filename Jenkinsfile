@@ -39,19 +39,13 @@ pipeline {
 
         stage('Install dependencies') {
             steps {
-                sh 'npm ci'
+                sh 'npm ci --offline --no-audit --no-fund'
             }
         }
 
         stage('TypeScript check') {
             steps {
                 sh 'npm run typecheck'
-            }
-        }
-
-        stage('Install Chromium') {
-            steps {
-                sh 'npx playwright install chromium'
             }
         }
 

@@ -1,0 +1,14 @@
+# Build from the project root using the existing Jenkins + Node agent.
+FROM jenkins-playwright-agent:1.0
+
+USER root
+ENV PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright
+RUN mkdir -p /opt/playwright-project /opt/ms-playwright \
+    && chown jenkins:jenkins /opt/playwright-project /opt/ms-playwright
+
+USER jenkins
+WORKDIR /opt/playwright-project
+COPY --chown=jenkins:jenkins package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+RUN ./node_modules/.bin/playwright install chromium
+WORKDIR /home/jenkins/agent
